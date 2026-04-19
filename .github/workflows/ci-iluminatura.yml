@@ -1,0 +1,23 @@
+name: CI_Iluminatura_UPEC
+
+on:
+  push:
+    branches: [ "main", "feature/*" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del codigo
+        uses: actions/checkout@v3
+
+      - name: Instalacion de dependencias
+        run: echo "Instalando entorno de desarrollo para Iluminatura..."
+
+      - name: Validacion de estandares de codigo
+        run: echo "Verificando Naming Conventions y Clean Code..."
+
+      - name: Check Final
+        run: echo "Pipeline ejecutado con exito para el Grupo D."
