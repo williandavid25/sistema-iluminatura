@@ -1,9 +1,17 @@
-const { verificarAlertaStock } = require('./rutaDelModulo'); // Asegúrate de ajustar la ruta del módulo
+const { verificarStockAlerta } = require('./alertaStock');
 
 test('debería activar la alerta de stock cuando el nivel de stock es bajo', () => {
-	expect(verificarAlertaStock(5)).toBe(true);
+	const resultado = verificarStockAlerta(5, 10, 'Variante Test');
+	expect(resultado.alerta).toBe(true);
 });
 
 test('no debería activar la alerta de stock cuando el nivel de stock es suficiente', () => {
-	expect(verificarAlertaStock(15)).toBe(false);
+	const resultado = verificarStockAlerta(15, 10, 'Variante Test');
+	expect(resultado.alerta).toBe(false);
+});
+
+test('debería detectar stock negativo como error crítico', () => {
+	const resultado = verificarStockAlerta(-5, 10, 'Variante Test');
+	expect(resultado.alerta).toBe(true);
+	expect(resultado.tipo).toBe('error_critico');
 });

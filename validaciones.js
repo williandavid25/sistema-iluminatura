@@ -30,5 +30,18 @@ function validarStock(stock) {
   };
 }
 
-// Exportar la función
-module.exports = { validarStock };
+// Función para validar email
+function validarEmail(email) {
+  const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return regexEmail.test(email);
+}
+
+// Función para validar teléfono
+function validarTelefono(telefono) {
+  // Verificar que sea una cadena de números con longitud entre 10 y 15
+  const regexTelefono = /^\d{10,15}$/;
+  return regexTelefono.test(String(telefono));
+}
+
+// Exportar las funciones
+module.exports = { validarStock, validarEmail, validarTelefono };

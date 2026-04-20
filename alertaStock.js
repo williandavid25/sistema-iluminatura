@@ -35,3 +35,19 @@ function verificarStockAlerta(stockActual, umbralMinimo, nombreVariante) {
 
   return { alerta: false, mensaje: 'Stock adecuado', tipo: 'ok', stockActual: stockActual };
 }
+
+// Función auxiliar para enviar alerta
+function enviarAlerta(datosAlerta) {
+  if (datosAlerta.alerta) {
+    console.warn('⚠️ ' + datosAlerta.mensaje);
+    if (datosAlerta.recomendacion) {
+      console.log('Recomendación: ' + datosAlerta.recomendacion);
+    }
+    return true;
+  }
+  console.log('✓ ' + datosAlerta.mensaje);
+  return false;
+}
+
+// Exportar funciones
+module.exports = { verificarStockAlerta, enviarAlerta };
